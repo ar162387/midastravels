@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   MIDAS TRAVEL & TOURS — Design System
+   Palette: Deep Emerald + Gold on warm Ivory (premium, trust)
+   Type:    Playfair Display (headings) + Inter (body)
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+  --font-mono: var(--font-geist-mono);
+
+  /* Brand scales */
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1f0e3;
+  --color-emerald-200: #a7e0c8;
+  --color-emerald-300: #6fc8a5;
+  --color-emerald-400: #34a87e;
+  --color-emerald-500: #15966e;
+  --color-emerald-600: #0f7556;
+  --color-emerald-700: #0a5c47;
+  --color-emerald-800: #08493a;
+  --color-emerald-900: #073b30;
+  --color-emerald-950: #042a22;
+
+  --color-gold-50: #fdf9ec;
+  --color-gold-100: #f8efcd;
+  --color-gold-200: #f0dd97;
+  --color-gold-300: #e6c65f;
+  --color-gold-400: #d9b84a;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a8851a;
+  --color-gold-700: #836417;
+  --color-gold-800: #6c5119;
+  --color-gold-900: #5c441a;
+
+  --color-ivory: #fbf9f4;
+  --color-sand: #f3efe4;
+
+  /* shadcn semantic tokens */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-soft: 0 4px 24px -8px rgb(7 59 48 / 0.12);
+  --shadow-card: 0 2px 8px -2px rgb(7 59 48 / 0.08), 0 12px 32px -12px rgb(7 59 48 / 0.12);
+  --shadow-gold: 0 8px 24px -8px rgb(201 162 39 / 0.45);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #fbf9f4;
+  --foreground: #0c1f18;
+
+  --card: #ffffff;
+  --card-foreground: #0c1f18;
+
+  --popover: #ffffff;
+  --popover-foreground: #0c1f18;
+
+  --primary: #0a5c47;
+  --primary-foreground: #f7f5ee;
+
+  --secondary: #eef3ef;
+  --secondary-foreground: #0a5c47;
+
+  --muted: #f1efe8;
+  --muted-foreground: #55665d;
+
+  --accent: #f8efcd;
+  --accent-foreground: #6c5119;
+
+  --destructive: #b4232a;
+
+  --border: #e7e2d4;
+  --input: #e0dacb;
+  --ring: #0f7556;
+}
+
+.dark {
+  --background: #061a14;
+  --foreground: #f1f5f2;
+
+  --card: #0a261e;
+  --card-foreground: #f1f5f2;
+
+  --popover: #0a261e;
+  --popover-foreground: #f1f5f2;
+
+  --primary: #34a87e;
+  --primary-foreground: #042a22;
+
+  --secondary: #0f3329;
+  --secondary-foreground: #d1f0e3;
+
+  --muted: #0f3329;
+  --muted-foreground: #9bb3a8;
+
+  --accent: #2a2415;
+  --accent-foreground: #e6c65f;
+
+  --destructive: #e06a6a;
+
+  --border: rgb(255 255 255 / 0.10);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #34a87e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv01";
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-heading;
+  }
+  ::selection {
+    background: var(--color-gold-200);
+    color: var(--color-emerald-900);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-700;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  /* Aurora / mesh gradient field for hero & CTA bands */
+  .bg-mesh-emerald {
+    background-color: #073b30;
+    background-image:
+      radial-gradient(at 12% 18%, rgba(21, 150, 110, 0.55) 0px, transparent 55%),
+      radial-gradient(at 86% 12%, rgba(201, 162, 39, 0.30) 0px, transparent 50%),
+      radial-gradient(at 78% 88%, rgba(15, 117, 86, 0.50) 0px, transparent 55%),
+      radial-gradient(at 25% 92%, rgba(8, 73, 58, 0.65) 0px, transparent 60%);
+  }
+  .bg-mesh-soft {
+    background-color: #fbf9f4;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(21, 150, 110, 0.08) 0px, transparent 45%),
+      radial-gradient(at 100% 10%, rgba(201, 162, 39, 0.10) 0px, transparent 45%);
+  }
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #e6c65f 0%, #c9a227 45%, #a8851a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Subtle Islamic-geometry texture overlay */
+  .pattern-arabesque {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.10' stroke-width='1'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Cpath d='M30 15 L45 30 L30 45 L15 30 Z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
